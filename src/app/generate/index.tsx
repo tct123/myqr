@@ -1,4 +1,4 @@
-import { Button, Host, ScrollView, TextInput, TextInputRef } from "@expo/ui";
+import { Button, Column, Host, TextInput, TextInputRef } from "@expo/ui";
 import { useRef, useState } from "react";
 import { StyleSheet } from "react-native";
 import QRCode from "react-native-qrcode-svg";
@@ -7,7 +7,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 export default function Index() {
     const insets = useSafeAreaInsets();
     const [link, setLink] = useState<string>("http://awesome.link.qr");
-    
+
     const inputRef = useRef<TextInputRef>(null);
 
     function changelink(value: string) {
@@ -15,19 +15,15 @@ export default function Index() {
     }
     return (
         <Host style={{ flex: 1 }}>
-            <ScrollView
+            <Column spacing={12} alignment="center"
                 style={{ paddingTop: insets.top }}
-            //contentContainerStyle={{
-            //    alignItems: "center",
-            //    justifyContent: "center",
-            //}}
             >
                 <QRCode
                     size={200}
                     value={link ? link : "http://awesome.link.qr"}
                 />
                 <TextInput
-                ref={inputRef}
+                    ref={inputRef}
                     //style={styles.input}
                     style={{
                         height: 40,
@@ -38,10 +34,10 @@ export default function Index() {
                     defaultValue="http://awesome.link.qr"
                     placeholder="URL"
                     onChangeText={value => changelink(value)}
-                    inputMode="text"
+                    inputMode="url"
                 />
                 <Button label="Export" />
-            </ScrollView>
+            </Column>
         </Host>
     );//styles.view for host 2
 }

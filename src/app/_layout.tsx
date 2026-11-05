@@ -35,7 +35,7 @@ export default function RootLayout() {
         tintColor={theme.colors.primary}
         blurEffect='systemMaterial'
       >
-        <NativeTabs.Trigger name="index" >
+        <NativeTabs.Trigger name="home" >
           <NativeTabs.Trigger.Label>Scan</NativeTabs.Trigger.Label>
           <NativeTabs.Trigger.Icon sf={"qrcode"} md={"qr_code"} />
         </NativeTabs.Trigger>
