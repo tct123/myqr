@@ -21,7 +21,6 @@ export default function Home() {
         <Text textStyle={{ color: theme.colors.text?.toString() }}>We need your permission to show the camera</Text>
         <Button onPress={requestPermission} label="Grant permission" />
       </Host>
-      // [styles.message, { color: theme.colors.text }]
     );
   }
 
