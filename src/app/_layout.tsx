@@ -1,4 +1,4 @@
-import { DarkTheme, DefaultTheme, ThemeProvider, useTheme } from 'expo-router';
+import { DarkTheme, DefaultTheme, Icon, Label, ThemeProvider, useTheme } from 'expo-router';
 import { NativeTabs } from 'expo-router/native-tabs';
 import { useColorScheme } from 'react-native';
 // import * as Symbol from "expo-symbols";
@@ -33,19 +33,19 @@ export default function RootLayout() {
     <ThemeProvider value={colorTheme === "dark" ? DarkTheme : DefaultTheme}>
       <NativeTabs
         tintColor={theme.colors.primary}
-        blurEffect='systemMaterial'
+        blurEffect='systemDefault'
       >
         <NativeTabs.Trigger name="home" >
-          <NativeTabs.Trigger.Label>Scan</NativeTabs.Trigger.Label>
-          <NativeTabs.Trigger.Icon sf={"qrcode"} md={"qr_code"} />
+          <Label>Scan</Label>
+          <Icon sf={"qrcode"} md={"qr_code"} />
         </NativeTabs.Trigger>
         <NativeTabs.Trigger name="generate">
-          <NativeTabs.Trigger.Label>Generate</NativeTabs.Trigger.Label>
-          <NativeTabs.Trigger.Icon sf={"note"} md={"note"} />
+          <Label>Generate</Label>
+          <Icon sf={"note"} md={"note"} />
         </NativeTabs.Trigger>
         <NativeTabs.Trigger name="course" role='search' >
-          <NativeTabs.Trigger.Label>Course</NativeTabs.Trigger.Label>
-          <NativeTabs.Trigger.Icon sf={"loupe"} md={"search"} />
+          <Label>Course</Label>
+          <Icon sf={"loupe"} md={"search"} />
         </NativeTabs.Trigger>
       </NativeTabs>
     </ThemeProvider>
