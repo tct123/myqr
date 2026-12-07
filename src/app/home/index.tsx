@@ -5,6 +5,7 @@ import * as Linking from 'expo-linking';
 import { useTheme } from "expo-router";
 import { useState } from "react";
 import { Alert, StyleSheet } from "react-native";
+import { Overlay } from "../../components/overlay";
 
 export default function Home() {
   const theme = useTheme();
@@ -25,41 +26,43 @@ export default function Home() {
   }
 
   return (
-    <CameraView
-      style={styles.container}
-      barcodeScannerSettings={{
-        barcodeTypes: ["qr"]
-      }}
-      onBarcodeScanned={
-        (data) => {
-          if (!scanned) {
-            Haptics.impactAsync();
-            setScanned(true);
-            Alert.alert(
-              "Result",
-              data.data,
-              [
-                {
-                  text: "Exit",
-                  onPress: () => {
-                    setScanned(false)
-                  }
-                }, {
-                  text: "open",
-                  onPress: () => {
-                    try {
-                      Linking.openURL(data.data)
-                    } catch {
-                      console.log("")
+    <>
+      <CameraView
+        style={styles.container}
+        barcodeScannerSettings={{
+          barcodeTypes: ["qr"]
+        }}
+        onBarcodeScanned={
+          (data) => {
+            if (!scanned) {
+              Haptics.impactAsync();
+              setScanned(true);
+              Alert.alert(
+                "Result",
+                data.data,
+                [
+                  {
+                    text: "Exit",
+                    onPress: () => {
+                      setScanned(false)
                     }
-
-                    setScanned(false)
-                  }
-                }])
+                  }, {
+                    text: "open",
+                    onPress: () => {
+                      try {
+                        Linking.openURL(data.data)
+                      } catch {
+                        console.log("")
+                      }
+                      setScanned(false)
+                    }
+                  }])
+            }
           }
         }
-      }
-    />
+      />
+      <Overlay />
+    </>
   );
 }
 
